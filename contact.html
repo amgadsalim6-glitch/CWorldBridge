@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="text-center fw-bold mb-4">{% trans "تواصل معنا" %}</h2>
+
+    <div class="row">
+
+        <!-- Contact Info -->
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+
+                <h4 class="fw-bold mb-3">World Bridge General Trading</h4>
+
+                <p><strong>Manager:</strong> Ahmed Ashraf</p>
+
+                <p><strong>Locations:</strong></p>
+                <ul>
+                    <li>UAE / Dubai</li>
+                    <li>Egypt / Cairo</li>
+                </ul>
+
+                <p><strong>Phone:</strong></p>
+                <ul>
+                    <li>+971509291869</li>
+                    <li>+201018411142</li>
+                </ul>
+
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+
+                <h4 class="fw-bold mb-3">{% trans "ابعتلنا رسالة" %}</h4>
+
+                <form>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" placeholder="{% trans 'الاسم' %}">
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="email" class="form-control" placeholder="{% trans 'البريد الإلكتروني' %}">
+                    </div>
+
+                    <div class="mb-3">
+                        <textarea class="form-control" rows="5" placeholder="{% trans 'اكتب رسالتك' %}"></textarea>
+                    </div>
+
+                    <button class="btn btn-dark w-100">
+                        {% trans "إرسال" %}
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

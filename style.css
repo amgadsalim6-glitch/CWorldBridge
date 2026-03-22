@@ -1,0 +1,6 @@
+.arabic{
+    font-family:'Cairo', sans-serif;
+}
+.hero img{
+filter: drop-shadow(0 0 20px #f39c12);
+}

@@ -1,0 +1,289 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins','Cairo',sans-serif;
+background:#f5f7fa;
+}
+
+/* NAV */
+nav{
+background:#0b3d5c;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+nav a:hover{
+color:#f39c12;
+}
+
+/* RTL */
+[dir="rtl"] nav{
+flex-direction:row-reverse;
+}
+
+/* ================= HERO ================= */
+.hero-home{
+position:relative;
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+/* Overlay */
+.hero-home::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+top:0;
+left:0;
+z-index:1;
+}
+
+/* ===== SLIDER ===== */
+.slider{
+position:relative;
+width:100%;
+height:350px;
+overflow:hidden;
+}
+
+.slides{
+display:flex;
+transition:0.5s;
+height:100%;
+}
+
+.slides img{
+width:100%;
+height:350px;
+object-fit:cover;
+}
+
+/* الأزرار */
+.prev, .next{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(0,0,0,0.5);
+color:white;
+border:none;
+padding:10px;
+cursor:pointer;
+font-size:20px;
+z-index:3;
+}
+
+.prev{left:10px;}
+.next{right:10px;}
+
+/* النقاط */
+.dots{
+position:absolute;
+bottom:10px;
+width:100%;
+text-align:center;
+z-index:3;
+}
+
+.dots span{
+height:10px;
+width:10px;
+margin:5px;
+background:white;
+display:inline-block;
+border-radius:50%;
+cursor:pointer;
+opacity:0.5;
+}
+
+.dots .active{
+opacity:1;
+}
+
+/* المحتوى */
+.hero-content{
+position:relative;
+z-index:2;
+margin-top:-200px;
+}
+
+/* اللوجو */
+.main-logo{
+width:260px;
+margin-bottom:15px;
+background:white;
+padding:10px;
+border-radius:10px;
+}
+
+/* الكروت */
+.services-cards{
+margin-top:25px;
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.service-card{
+background:rgba(255,255,255,0.1);
+padding:15px;
+border-radius:10px;
+transition:0.3s;
+width:160px;
+}
+
+.service-card:hover{
+transform:translateY(-5px);
+background:#f39c12;
+}
+
+/* BUTTON */
+.btn{
+background:#f39c12;
+padding:10px 20px;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:25px;
+}
+
+/* زرار اللغة */
+.lang-btn{
+background:#f39c12;
+border:none;
+color:white;
+padding:5px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+<img src="{% static 'images/logo.png' %}" height="40">
+
+<div class="nav-links">
+
+<a href="/"><i class="fas fa-home"></i> {% trans "Home" %}</a>
+<a href="/services/"><i class="fas fa-briefcase"></i> {% trans "Services" %}</a>
+<a href="/contact/"><i class="fas fa-envelope"></i> {% trans "Contact" %}</a>
+
+<form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+
+    {% if LANGUAGE_CODE == 'ar' %}
+        <input type="hidden" name="language" value="en">
+        <button type="submit" class="lang-btn">EN</button>
+    {% else %}
+        <input type="hidden" name="language" value="ar">
+        <button type="submit" class="lang-btn">AR</button>
+    {% endif %}
+</form>
+
+</div>
+
+</nav>
+
+{% block content %}{% endblock %}
+
+<!-- WhatsApp -->
+<a href="https://wa.me/201234567890" class="whatsapp">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- ===== SLIDER JS ===== -->
+<script>
+let index = 0;
+
+window.onload = function(){
+
+const slides = document.querySelector('.slides');
+if(!slides) return;
+
+const images = document.querySelectorAll('.slides img');
+const dotsContainer = document.querySelector('.dots');
+
+images.forEach((_, i) => {
+    let dot = document.createElement('span');
+    dot.addEventListener('click', () => moveTo(i));
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.dots span');
+
+function updateSlider(){
+    slides.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach(dot => dot.classList.remove('active'));
+    dots[index].classList.add('active');
+}
+
+function moveTo(i){
+    index = i;
+    updateSlider();
+}
+
+document.querySelector('.next').onclick = () => {
+    index = (index + 1) % images.length;
+    updateSlider();
+};
+
+document.querySelector('.prev').onclick = () => {
+    index = (index - 1 + images.length) % images.length;
+    updateSlider();
+};
+
+updateSlider();
+}
+
+AOS.init();
+</script>
+
+</body>
+</html>
